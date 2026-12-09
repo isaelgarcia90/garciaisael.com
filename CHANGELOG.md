@@ -11,7 +11,7 @@ Todos los cambios de garciaisael.com desde el primer commit (18 oct 2025), del m
 ## [PR #16] Tarjeta de contacto para NFC (8 dic 2026)
 
 - **`public/contacto.vcf`**: vCard 3.0 escrita a mano (nombre, puesto, celular +52, correo, web, LinkedIn) con el avatar en miniatura (JPEG 256 px embebido). Se lee bien en iPhone y Android.
-- **Página `/contacto`** (`public/contacto.html`, servida por un rewrite en `vercel.json`): tarjeta digital con el avatar, nombre, puesto y botones grandes: Guardar contacto (.vcf), WhatsApp, LinkedIn, Correo y Ver mi portafolio 3D. Usa el color del modo que el visitante tenga guardado (Galaxy por defecto) y está pensada primero para celular.
+- **Página `/contacto`** (`public/contacto.html`, servida por un rewrite en `vercel.json`): tarjeta digital con el avatar, nombre, puesto y botones grandes en inglés: Save contact (.vcf), WhatsApp, LinkedIn, Email y See what I build. Usa el color del modo que el visitante tenga guardado (Galaxy por defecto) y está pensada primero para celular.
 - Google Analytics registra la visita con sus `utm_` y cada toque de botón con el evento `contact_click` (`button`: `save_contact`, `whatsapp`, `linkedin`, `email`, `portfolio`).
 - `public/images/avatar_isael.webp` entra al repo para la tarjeta.
 - Enlace para la NTAG424 de la gorra: `https://www.garciaisael.com/contacto?utm_source=nfc&utm_medium=gorra&utm_campaign=networking`.
