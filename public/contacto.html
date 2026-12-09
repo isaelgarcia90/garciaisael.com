@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0a0e17" />
+    <title>Isael García · Contact</title>
+    <!-- Google tag (gtag.js): registra la visita con sus utm_ (p. ej. NFC de la gorra) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-SRHTVVLTLN"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-SRHTVVLTLN');
+    </script>
+    <script>
+      // Mismo modo de color que el portafolio (src/theme/themes.ts, clave "portfolio-theme")
+      (function () {
+        var THEMES = {
+          galaxy: ['#a78bfa', '#7c3aed'],
+          sky: ['#22d3ee', '#0891b2'],
+          hacker: ['#1efa96', '#1cae62'],
+          retro: ['#ffb020', '#d97706'],
+          kernel: ['#ff3b3b', '#CC0000'],
+          clean: ['#e5e5e5', '#9ca3af'],
+        };
+        var id = 'galaxy';
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          if (saved === 'cloud') saved = 'sky';
+          if (saved && THEMES[saved]) id = saved;
+        } catch (e) {}
+        var t = THEMES[id];
+        var rgb = [1, 3, 5].map(function (i) { return parseInt(t[0].slice(i, i + 2), 16); }).join(', ');
+        var s = document.documentElement.style;
+        s.setProperty('--accent', t[0]);
+        s.setProperty('--deep', t[1]);
+        s.setProperty('--accentRgb', rgb);
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" />
+    <style>
+      :root {
+        --accent: #a78bfa;
+        --deep: #7c3aed;
+        --accentRgb: 167, 139, 250;
+        --bg: #0a0e17;
+        color-scheme: dark;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body {
+        min-height: 100vh;
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 16px calc(24px + env(safe-area-inset-bottom));
+        background:
+          radial-gradient(120% 60% at 50% 0%, rgba(var(--accentRgb), 0.22), transparent 60%),
+          var(--bg);
+        color: #eae5ec;
+        font-family: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .card {
+        width: 100%;
+        max-width: 380px;
+        padding: 28px 20px 22px;
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(var(--accentRgb), 0.28);
+        box-shadow: 0 0 60px rgba(var(--accentRgb), 0.12);
+        text-align: center;
+        animation: rise 0.6s ease-out both;
+      }
+      .avatar {
+        width: 128px;
+        height: 128px;
+        border-radius: 50%;
+        display: block;
+        margin: 0 auto 16px;
+        background: #000;
+        border: 3px solid var(--accent);
+        box-shadow: 0 0 0 6px rgba(var(--accentRgb), 0.15), 0 0 32px rgba(var(--accentRgb), 0.45);
+        image-rendering: pixelated;
+        animation: glow 3s ease-in-out infinite;
+      }
+      h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+      .title { margin: 6px 0 24px; color: var(--accent); font-weight: 500; font-size: 16px; }
+      .actions { display: grid; gap: 10px; }
+      .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 52px;
+        padding: 12px 16px;
+        border-radius: 14px;
+        font-size: 16px;
+        font-weight: 500;
+        color: #eae5ec;
+        text-decoration: none;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: transform 0.15s, background 0.15s, border-color 0.15s;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .btn:active { transform: scale(0.97); }
+      .btn:hover { border-color: var(--accent); }
+      .btn svg { width: 20px; height: 20px; flex: none; }
+      .btn.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #0a0e17;
+        font-weight: 700;
+      }
+      .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .portfolio {
+        margin-top: 10px;
+        background: transparent;
+        border-color: rgba(var(--accentRgb), 0.4);
+        color: var(--accent);
+      }
+      @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+      @keyframes glow {
+        0%, 100% { box-shadow: 0 0 0 6px rgba(var(--accentRgb), 0.15), 0 0 24px rgba(var(--accentRgb), 0.35); }
+        50% { box-shadow: 0 0 0 6px rgba(var(--accentRgb), 0.25), 0 0 44px rgba(var(--accentRgb), 0.6); }
+      }
+      @media (prefers-reduced-motion: reduce) { .card, .avatar { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <img class="avatar" src="/images/avatar_isael.webp" alt="Isael García" width="128" height="128" />
+      <h1>Isael García</h1>
+      <p class="title">SW Engineer &amp; AI Builder</p>
+
+      <div class="actions">
+        <a class="btn primary" href="/contacto.vcf" data-btn="save_contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+          Save contact
+        </a>
+        <a class="btn" href="https://wa.me/525641479553" target="_blank" rel="noopener" data-btn="whatsapp">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.5 5 5.2-1.4A9.9 9.9 0 1 0 12.04 2zm5.8 14.1c-.25.7-1.45 1.33-2 1.38-.53.06-1.03.25-3.47-.72-2.93-1.16-4.8-4.17-4.95-4.36-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.57-.36.76-.36h.55c.18 0 .42-.07.65.5.25.58.83 2.01.9 2.16.08.14.12.31.03.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.5-.14.15-.29.3-.12.6.17.28.75 1.24 1.6 2 1.1.98 2.03 1.28 2.32 1.43.29.14.46.12.63-.07.17-.2.72-.84.92-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.93.29.15.48.22.55.34.07.12.07.7-.18 1.38z"/></svg>
+          WhatsApp
+        </a>
+        <div class="row">
+          <a class="btn" href="https://www.linkedin.com/in/isaelgarcia90/" target="_blank" rel="noopener" data-btn="linkedin">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            LinkedIn
+          </a>
+          <a class="btn" href="mailto:isael.garcia_90@hotmail.com" data-btn="email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+            Email
+          </a>
+        </div>
+        <a class="btn portfolio" href="/" data-btn="portfolio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12"/></svg>
+          See what I build
+        </a>
+      </div>
+    </main>
+    <script>
+      // Un evento de GA por botón: contact_click { button }
+      document.querySelectorAll('[data-btn]').forEach(function (a) {
+        a.addEventListener('click', function () {
+          if (window.gtag) gtag('event', 'contact_click', { button: a.getAttribute('data-btn'), transport_type: 'beacon' });
+        });
+      });
+    </script>
+  </body>
+</html>
