@@ -86,7 +86,7 @@ const Scene = () => {
               light.turnOnLights();
               animations.startIntro();
               initialFX(); // texts, menu and scroll appear when the lights turn on
-            }, 3000);
+            }, 1500);
           });
           // Rebuild the scroll animations once the size settles (rotation fires
           // several resize events while the browser is still changing layout)

@@ -8,6 +8,16 @@ Todos los cambios de garciaisael.com desde el primer commit (18 oct 2025), del m
 
 ---
 
+## [PR #17] Carga más rápida de la página principal (9 dic 2026)
+
+- **Modelo 27 % más ligero**: `character.enc` pasa de 1.37 MB a 1.0 MB. Ahora el modelo se comprime con gzip *antes* de cifrarse (lo cifrado no se puede comprimir, así que Vercel no podía hacerlo). El navegador lo descifra y lo descomprime con su `DecompressionStream` nativo, sin librerías nuevas. El personaje se ve igual (`public/models/encrypt.cjs`, `src/components/Character/utils/decrypt.ts`). `encrypt.cjs` ya usa la contraseña real del sitio.
+- **Fuente Geist desde `index.html`** con `preconnect`, en lugar del `@import` de `src/index.css`. Antes se pedían 3 archivos en cadena antes de mostrar texto; ahora la fuente se descarga junto con el código de la página.
+- **Intro más corta**: tras cargar el modelo, el "Welcome" dura 0.6 s en vez de 1 s, la pantalla de carga empieza a salir 0.3 s antes (`src/components/Loading.tsx`) y las luces, textos y menú se encienden a los 1.5 s en vez de 3 s (`src/components/Character/Scene.tsx`).
+- `ASSET_VERSION` sube a `5` para que los visitantes descarguen el modelo nuevo.
+- Medición previa (Lighthouse, celular): primer texto 3.2 s, página completa 7.0 s, 2.1 MB en total.
+
+---
+
 ## [PR #16] Tarjeta de contacto para NFC (8 dic 2026)
 
 - **`public/contacto.vcf`**: vCard 3.0 escrita a mano (nombre, puesto, celular +52, correo, web, LinkedIn) con el avatar en miniatura (JPEG 256 px embebido). Se lee bien en iPhone y Android.
