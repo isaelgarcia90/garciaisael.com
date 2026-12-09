@@ -19,5 +19,11 @@ export const decryptFile = async (
   const iv = new Uint8Array(encryptedData.slice(0, 16));
   const data = encryptedData.slice(16);
   const key = await generateAESKey(password);
-  return crypto.subtle.decrypt({ name: "AES-CBC", iv }, key, data);
+  const gzipped = await crypto.subtle.decrypt({ name: "AES-CBC", iv }, key, data);
+  // The model is gzipped before it is encrypted (encrypted bytes cannot be
+  // compressed by the server), so unzip it here with the browser's built-in stream.
+  const unzipped = new Blob([gzipped])
+    .stream()
+    .pipeThrough(new DecompressionStream("gzip"));
+  return new Response(unzipped).arrayBuffer();
 };

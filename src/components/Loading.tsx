@@ -13,8 +13,8 @@ const Loading = ({ percent }: { percent: number }) => {
       setLoaded(true);
       setTimeout(() => {
         setIsLoaded(true);
-      }, 1000);
-    }, 600);
+      }, 600);
+    }, 300);
   }
 
   useEffect(() => {
