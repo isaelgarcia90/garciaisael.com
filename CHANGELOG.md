@@ -8,6 +8,15 @@ Todos los cambios de garciaisael.com desde el primer commit (18 oct 2025), del m
 
 ---
 
+## [PR #16] Tarjeta de contacto para NFC (8 dic 2026)
+
+- **`public/contacto.vcf`**: vCard 3.0 escrita a mano (nombre, puesto, celular +52, correo, web, LinkedIn) con el avatar en miniatura (JPEG 256 px embebido). Se lee bien en iPhone y Android.
+- **Página `/contacto`** (`public/contacto.html`, servida por un rewrite en `vercel.json`): carga Google Analytics para registrar la visita con sus `utm_`, manda el evento `contact_download` (con `source`, `medium`, `campaign`) y redirige al .vcf. Si GA no carga, redirige igual a los 1,5 s; también tiene un botón "Guardar contacto".
+- Enlace para la NTAG424 de la gorra: `https://www.garciaisael.com/contacto?utm_source=nfc&utm_medium=gorra&utm_campaign=networking`.
+- `vercel.json`: el .vcf se sirve como `text/vcard` con nombre `Isael-Garcia.vcf` y caché de 1 hora. `.gitattributes` mantiene sus saltos de línea CRLF (los pide el formato).
+
+---
+
 ## [PR #15] Narración del portafolio con ElevenLabs (24 nov 2026)
 
 - **Botón "Listen"** (ícono de audífonos) junto al selector de modos de color, con el color de acento del tema. Al tocarlo narra la sección en la que estás y, al terminar cada clip, baja sola a la siguiente (con los mismos ajustes de los enlaces del menú). Tocarlo otra vez pausa; si vuelves a tocarlo en la misma sección, sigue donde se quedó. Mientras narra, el botón muestra pausa y un pulso suave (`src/components/NarrationButton.tsx`, `src/components/styles/NarrationButton.css`, `src/components/Navbar.tsx`).
