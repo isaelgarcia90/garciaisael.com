@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Episodio 1</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#24122b;color:#fff3e6;font:600 18px/1.5 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}</style>
+</head><body><p id="m">Cargando…</p>
+<script>
+// El contenido está cifrado (AES-GCM). La clave viaja en el link, después del #, y nunca llega al servidor.
+(async()=>{const m=t=>{document.getElementById('m').textContent=t};
+try{const t=location.hash.slice(1);if(t.length<22)return m('Al link le falta la última parte. Escanea el QR completo.');
+const k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(t.slice(0,22).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+window.ABRE=async f=>{for(let i=0;;i++)try{const r=await fetch('/ep1/'+f);if(!r.ok)throw Error(r.status);const b=await r.arrayBuffer();return await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))}catch(e){if(i>2)throw e;await new Promise(s=>setTimeout(s,700*(i+1)))}};
+const h=new TextDecoder().decode(await ABRE('d/i.bin'));document.open();document.write(h);document.close()}
+catch(e){m('No se pudo abrir. Revisa tu conexión y vuelve a escanear el QR.')}})();
+</script></body></html>
